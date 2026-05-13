@@ -1,0 +1,42 @@
+# 病区近效期药品级联调拨预警系统 配置
+
+# 近效期天数阈值（药品距效期小于等于此天数时视为近效期）
+near_expiry_days: 30
+
+# 调拨成本参数
+allocation_cost_per_km: 5  # 每公里调拨成本（元）
+max_distance_km: 50         # 最大调拨距离（公里）
+
+# 输出格式配置
+output_format: cli  # 可选: cli, json, html
+
+# 效期预警阈值（天数分档）
+expiry_thresholds:
+  critical: 7   # 7天内（红色警示）
+  warning: 15   # 15天内（黄色警示）
+  attention: 30 # 30天内（绿色提示）
+
+# 调拨优先级配置
+allocation_priority:
+  prefer_same_drug: true      # 优先同药品名调拨
+  allow_substitute: false     # 是否允许替代药品调拨
+
+# 药品同义词表（用于需求匹配，同组药品可互相调拨）
+drug_synonyms: {}
+
+# 冷链药品列表（调拨成本加成50%）
+cold_chain_drugs:
+  - 胰岛素
+  - 疫苗
+  - 血液制品
+  - 重组人胰岛素
+  - 甘精胰岛素
+
+# 病区距离矩阵（单位：公里）
+# 格式: {(病区A, 病区B): 距离}
+# 可选配置，不配置时使用默认距离5km
+ward_distances:
+  ("心内科", "急诊科"): 3
+  ("心内科", "ICU"): 4
+  ("内分泌科", "骨科"): 5
+  ("泌尿科", "急诊科"): 2

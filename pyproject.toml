@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=45", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "drug-expiry-ward-intelligence"
+version = "1.0.0"
+description = "跨病区药品近效期协同预警+自动调拨建议系统"
+readme = "README.md"
+requires-python = ">=3.8"
+dependencies = [
+    "rich>=10.0.0",
+    "Jinja2>=3.0.0",
+    "PyYAML>=6.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0.0",
+]
+
+[project.scripts]
+drug-expiry = "cli:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
